@@ -1,4 +1,4 @@
-# Study Hub — Red Cloud
+# Study Hub — Team Red Cloud
 
 An all-in-one study space built for the **GlenTech Summit I — AI Hackathon**. Study Hub brings subjects, work tracking, flashcards, and a rule-based AI study assistant together into one connected web app so students know what to study next.
 
