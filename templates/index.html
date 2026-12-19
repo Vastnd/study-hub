@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Hub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- ============================================================
+         HEADER: brand, 3 tabs, AI button, Help button
+         ============================================================ -->
+    <header class="site-header">
+        <div class="brand">📚 Study Hub</div>
+
+        <nav class="tabs">
+            <button class="tab" data-target="subjects">Subjects</button>
+            <button class="tab" data-target="work">Work</button>
+            <button class="tab" data-target="learn">Learn</button>
+        </nav>
+
+        <div class="header-actions">
+            <select id="theme-select" class="theme-select" title="Background color">
+                <option value="">Default</option>
+                <option value="sage">Sage</option>
+                <option value="dustyblue">Dusty Blue</option>
+                <option value="sand">Sand</option>
+                <option value="lavender">Lavender</option>
+                <option value="clay">Clay</option>
+            </select>
+            <button id="ai-btn" class="btn-ai" title="AI Assistant">✨ AI</button>
+            <button id="help-btn" class="btn-help" title="Help">?</button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ============================================================
+             SECTION 1 — SUBJECTS
+             ============================================================ -->
+        <section id="subjects" class="section">
+            <h2>Subjects</h2>
+
+            <form id="subject-form" class="card form">
+                <input type="text" id="subject-name" placeholder="Subject name" required>
+                <input type="text" id="subject-desc" placeholder="Short description (optional)">
+                <button type="submit">Add Subject</button>
+            </form>
+
+            <div id="subject-list" class="card-grid"></div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 2 — WORK
+             ============================================================ -->
+        <section id="work" class="section">
+            <h2>Work</h2>
+            <p id="work-today" class="today-label"></p>
+
+            <form id="task-form" class="card form">
+                <input type="text" id="task-title" placeholder="Task title" required>
+                <input type="date" id="task-due">
+                <button type="submit">Add Task</button>
+            </form>
+
+            <ul id="task-list" class="task-list"></ul>
+        </section>
+
+        <!-- ============================================================
+             SECTION 3 — LEARN: flip flashcards
+             ============================================================ -->
+        <section id="learn" class="section">
+            <h2>Learn</h2>
+
+            <form id="flashcard-form" class="card form">
+                <input type="text" id="card-front" placeholder="Question / term" required>
+                <input type="text" id="card-back" placeholder="Answer / definition" required>
+                <button type="submit">Add Flashcard</button>
+            </form>
+
+            <div id="card-list" class="card-grid"></div>
+        </section>
+
+    </main>
+
+    <!-- ============================================================
+         HELP MODAL
+         ============================================================ -->
+    <div id="help-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Help</h3>
+            <p>Study Hub stores your subjects, tasks and flashcards locally in <code>data.json</code>.</p>
+            <p>Click a flashcard to flip between the question and the answer.</p>
+            <p>Tasks are automatically labelled as <strong>Overdue</strong>, <strong>Due today</strong>, <strong>Due tomorrow</strong>, etc. using your current date and time.</p>
+            <p>Use the <strong>✨ AI</strong> button to ask questions, create notes from flashcards, or build a study plan based on what's overdue and what's coming up.</p>
+            <button id="help-close">Close</button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         AI ASSISTANT PANEL
+         ============================================================ -->
+    <div id="ai-panel" class="ai-panel">
+        <div class="ai-header">
+            <h3>✨ AI Assistant</h3>
+            <button id="ai-close" title="Close">✕</button>
+        </div>
+
+        <div id="ai-messages" class="ai-messages">
+            <div class="ai-message ai-bot">
+                Hi! I'm your Study Hub AI. I can:
+                <br>• 📝 Make notes from your flashcards
+                <br>• 📅 Build a study plan using today's date and your task due dates
+                <br>• 🔴 Tell you what's overdue / due today / due tomorrow
+                <br>• ❓ Answer questions about your subjects
+                <br><br>Try typing <strong>"make notes"</strong>, <strong>"study plan"</strong>, <strong>"what's overdue?"</strong>, or <strong>"help"</strong>.
+            </div>
+        </div>
+
+        <form id="ai-form" class="ai-form">
+            <input type="text" id="ai-input" placeholder="Ask me anything..." autocomplete="off">
+            <button type="submit">Send</button>
+        </form>
+        <p class="ai-disclaimer">AI can make mistakes, check important info</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

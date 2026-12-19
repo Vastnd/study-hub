@@ -1,0 +1,46 @@
+{
+  "subjects": [
+    {
+      "id": 1797690995922,
+      "name": "Biology",
+      "description": "Units 1, 2, 3, 4 and 5"
+    },
+    {
+      "id": 1797691897892,
+      "name": "Mathematics",
+      "description": "Units 1, 2, 3, 4, and 5"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1797691279858,
+      "title": "Biology homework",
+      "due": "2026-12-25",
+      "done": true
+    },
+    {
+      "id": 1797691294514,
+      "title": "Mathematics assignment",
+      "due": "2026-12-18",
+      "done": false
+    },
+    {
+      "id": 1797691321080,
+      "title": "Mathematics homework",
+      "due": "2026-12-22",
+      "done": false
+    }
+  ],
+  "flashcards": [
+    {
+      "id": 1797691508762,
+      "front": "Cells responsible for excreting mucus",
+      "back": "Ciliated Cell"
+    },
+    {
+      "id": 1797691601736,
+      "front": "Food Chain include:",
+      "back": "Producers and Consumers"
+    }
+  ]
+}
